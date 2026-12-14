@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fb" />
+    <title>口播数字人工作台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="口播工作台首页"><span class="brand-mark">像</span><span>口播工作台</span></a>
+      <div class="top-actions"><span class="local-badge"><i></i>素材仅在本机处理</span><button id="resetBtn" class="quiet-button">重置项目</button></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="eyebrow"><span class="spark">✳</span> YOUR PERSONAL VIDEO STUDIO</div>
+        <h1>让你的表达，<span>自然出镜。</span></h1>
+        <p>放入一段形象素材和配音，写好口播文案，即可制作带字幕的视频。</p>
+      </section>
+
+      <section class="studio" aria-label="口播视频制作">
+        <div class="editor">
+          <div class="section-heading"><div><span class="step">01</span><h2>准备素材</h2></div><span class="hint">支持 MP4、MOV、图片、MP3、WAV</span></div>
+          <div class="upload-grid">
+            <label class="upload-card" for="visualInput">
+              <input id="visualInput" type="file" accept="video/*,image/*" />
+              <span class="upload-icon">▧</span><span class="upload-title">形象素材</span><span id="visualName" class="upload-sub">选择一段正面视频或照片</span><span class="upload-action">选择文件 <b>＋</b></span>
+            </label>
+            <label class="upload-card" for="audioInput">
+              <input id="audioInput" type="file" accept="audio/*" />
+              <span class="upload-icon sound-icon">♫</span><span class="upload-title">口播配音</span><span id="audioName" class="upload-sub">选择你的录音或配音文件</span><span class="upload-action">选择文件 <b>＋</b></span>
+            </label>
+          </div>
+
+          <div class="section-heading script-heading"><div><span class="step">02</span><h2>写下你的口播</h2></div><span id="charCount" class="hint">0 字</span></div>
+          <label class="sr-only" for="scriptInput">口播文案</label>
+          <textarea id="scriptInput" maxlength="1200" placeholder="把你想说的话写在这里。文案会作为字幕显示在视频中。&#10;&#10;例如：大家好，今天想和你分享一个我最近发现的小技巧……"></textarea>
+          <div class="editor-footer"><span>建议每段 1–2 句，字幕会按语音时长自动分段</span><button id="previewBtn" class="preview-button" disabled><span>▶</span> 预览效果</button></div>
+        </div>
+
+        <aside class="preview-panel">
+          <div class="preview-head"><div><span class="step">03</span><h2>视频预览</h2></div><span id="statusPill" class="status-pill">等待素材</span></div>
+          <div class="video-stage" id="videoStage">
+            <video id="sourceVideo" playsinline muted></video>
+            <img id="sourceImage" alt="上传的形象预览" />
+            <canvas id="renderCanvas" width="720" height="1280"></canvas>
+            <div id="emptyState" class="empty-state"><div class="portrait-illustration"><span class="head"></span><span class="body"></span></div><span class="empty-title">你的画面将在这里呈现</span><span class="empty-sub">先上传形象素材和配音</span></div>
+            <span class="ratio-tag">9:16 竖屏</span>
+          </div>
+          <audio id="sourceAudio"></audio>
+          <div class="preview-meta"><span id="durationLabel">时长 —</span><span>字幕自动居中显示</span></div>
+          <button id="exportBtn" class="export-button" disabled><span>✦</span> 生成并下载视频</button>
+          <p class="export-note">本地合成版 · 不会上传你的素材</p>
+        </aside>
+      </section>
+
+      <section class="note-card"><span class="note-icon">✳</span><div><strong>关于数字人生成</strong><p>当前原型会将你上传的视频、配音和字幕合成为口播成片；尚未生成 AI 口型或克隆声音。接入数字人服务后，可进一步让画面口型与配音同步。</p></div><span class="note-tag">原型版</span></section>
+      <footer>个人数字人口播工作台 <span>·</span> 你的素材留在你的设备上</footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
